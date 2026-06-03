@@ -504,7 +504,6 @@
         .modal-header-custom {
             display: flex;
             justify-content: space-between;
-            align-items: center;
             margin-bottom: 1.5rem;
         }
 
@@ -669,7 +668,6 @@
 
             <x-sidebar-section title="Account">
                 <x-sidebar-link href="{{ route('admin.profile') }}" icon="fas fa-user-circle" :active="request()->routeIs('admin.profile')">Profile</x-sidebar-link>
-                <x-sidebar-link href="#settings" icon="fas fa-cog">Settings</x-sidebar-link>
             </x-sidebar-section>
     @endauth
 

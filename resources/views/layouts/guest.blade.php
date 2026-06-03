@@ -347,18 +347,23 @@
                 <span>SIRUKUN</span>
             </a>
 
+@if (!Route::is(['login', 'register']))
+
             <ul class="navbar-nav">
                 <li><a href="#beranda" class="nav-link">Beranda</a></li>
+                <li><a href="#galeri" class="nav-link">Galeri</a></li>
                 <li><a href="#statistik" class="nav-link">Statistik</a></li>
                 <li><a href="#layanan" class="nav-link">Layanan</a></li>
             </ul>
+
+@endif
 
             <div class="navbar-actions">
                 <button class="theme-toggle" onclick="toggleTheme()">
                     <i class="fas fa-moon" id="theme-icon"></i>
                 </button>
                 <a href="{{ route('login') }}" class="btn btn-outline">Masuk</a>
-                <a href="{{ route('login') }}" class="btn btn-primary">Registrasi</a>
+                <a href="{{ route('register') }}" class="btn btn-primary">Registrasi</a>
                 <button class="mobile-menu-btn">
                     <i class="fas fa-bars"></i>
                 </button>
@@ -388,6 +393,7 @@
                         <h4>Navigasi</h4>
                         <ul>
                             <li><a href="#beranda">Beranda</a></li>
+                            <li><a href="#statistik">Statistik</a></li>
                             <li><a href="#layanan">Layanan</a></li>
                             <li><a href="{{ route('login') }}">Masuk</a></li>
                         </ul>

@@ -71,7 +71,7 @@
                     Lingkungan perumahan yang telah dibangun dan difasilitasi untuk kesejahteraan nelayan.
                 </p>
             </div>
-            
+
             <div class="gallery-grid mb-5">
                 <div class="gallery-item" style="cursor: pointer;" onclick="openLightbox('{{ asset('images/gallery/rumah1.jpg') }}')">
                     <img src="{{ asset('images/gallery/rumah1.jpg') }}" alt="Rumah Nelayan 1">
@@ -129,6 +129,55 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- Statistik Section -->
+    <section class="section statistik-section" id="statistik">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Data & Statistik</span>
+                <h2 class="section-title">Statistik Perumahan</h2>
+                <p class="section-description">
+                    Pantau data terkini perumahan nelayan secara transparan dan real-time.
+                </p>
+            </div>
+
+            <div class="statistik-grid">
+                <!-- Left: Donut Chart Distribusi Unit -->
+                <div class="statistik-card statistik-chart-card">
+                    <h3 class="statistik-card-title">
+                        <i class="fas fa-chart-pie"></i>
+                        Distribusi Unit Rumah
+                    </h3>
+                    <div class="donut-wrapper">
+                        <div class="donut-chart" style="--persen-dihuni: {{ $stats['persen_dihuni'] }}; --persen-tersedia: {{ $stats['persen_tersedia'] }}; --persen-renovasi: {{ $stats['persen_renovasi'] }};">
+                            <div class="donut-center">
+                                <span class="donut-total">{{ number_format($stats['total_unit']) }}</span>
+                                <span class="donut-label">Total Unit</span>
+                            </div>
+                        </div>
+                        <div class="donut-legend">
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background: #6366f1;"></span>
+                                <span class="legend-text">Dihuni</span>
+                                <span class="legend-value">{{ number_format($stats['unit_dihuni']) }} <small>({{ $stats['persen_dihuni'] }}%)</small></span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background: #10b981;"></span>
+                                <span class="legend-text">Tersedia</span>
+                                <span class="legend-value">{{ number_format($stats['unit_tersedia']) }} <small>({{ $stats['persen_tersedia'] }}%)</small></span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background: #f59e0b;"></span>
+                                <span class="legend-text">Renovasi</span>
+                                <span class="legend-value">{{ number_format($stats['unit_renovasi']) }} <small>({{ $stats['persen_renovasi'] }}%)</small></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </section>
 
@@ -592,6 +641,233 @@
                 color: var(--text-secondary);
             }
 
+            /* ===== Statistik Section ===== */
+            .statistik-section {
+                background: var(--bg-light);
+                position: relative;
+                overflow: hidden;
+            }
+
+            .statistik-section::before {
+                content: '';
+                position: absolute;
+                width: 500px;
+                height: 500px;
+                background: radial-gradient(circle, rgba(99, 102, 241, 0.06) 0%, transparent 70%);
+                top: -150px;
+                right: -150px;
+                border-radius: 50%;
+                pointer-events: none;
+            }
+
+            .statistik-grid {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                margin-bottom: 2rem;
+                max-width: 600px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .statistik-card {
+                background: var(--bg-white);
+                border-radius: 20px;
+                padding: 2rem;
+                border: 1px solid var(--border-color);
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+                transition: all 0.3s ease;
+            }
+
+            .statistik-card:hover {
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+                transform: translateY(-4px);
+            }
+
+            .statistik-card-title {
+                font-size: 1.1rem;
+                font-weight: 700;
+                color: var(--text-primary);
+                margin-bottom: 1.5rem;
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+            }
+
+            .statistik-card-title i {
+                color: var(--primary-color);
+                font-size: 1rem;
+            }
+
+            /* Donut Chart */
+            .donut-wrapper {
+                display: flex;
+                align-items: center;
+                gap: 2rem;
+            }
+
+            .donut-chart {
+                width: 180px;
+                height: 180px;
+                border-radius: 50%;
+                background: conic-gradient(
+                    #6366f1 0deg calc(var(--persen-dihuni) * 3.6deg),
+                    #10b981 calc(var(--persen-dihuni) * 3.6deg) calc((var(--persen-dihuni) + var(--persen-tersedia)) * 3.6deg),
+                    #f59e0b calc((var(--persen-dihuni) + var(--persen-tersedia)) * 3.6deg) calc((var(--persen-dihuni) + var(--persen-tersedia) + var(--persen-renovasi)) * 3.6deg),
+                    var(--border-color) calc((var(--persen-dihuni) + var(--persen-tersedia) + var(--persen-renovasi)) * 3.6deg) 360deg
+                );
+                position: relative;
+                flex-shrink: 0;
+                box-shadow: 0 8px 30px rgba(99, 102, 241, 0.15);
+                animation: donutAppear 0.8s ease-out;
+            }
+
+            @keyframes donutAppear {
+                from {
+                    transform: scale(0.7) rotate(-90deg);
+                    opacity: 0;
+                }
+                to {
+                    transform: scale(1) rotate(0deg);
+                    opacity: 1;
+                }
+            }
+
+            .donut-center {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 120px;
+                height: 120px;
+                border-radius: 50%;
+                background: var(--bg-white);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.05);
+            }
+
+            .donut-total {
+                font-size: 2rem;
+                font-weight: 800;
+                color: var(--text-primary);
+                line-height: 1;
+            }
+
+            .donut-label {
+                font-size: 0.75rem;
+                color: var(--text-secondary);
+                font-weight: 500;
+                margin-top: 2px;
+            }
+
+            .donut-legend {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+                flex: 1;
+            }
+
+            .legend-item {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+            }
+
+            .legend-dot {
+                width: 12px;
+                height: 12px;
+                border-radius: 4px;
+                flex-shrink: 0;
+            }
+
+            .legend-text {
+                font-size: 0.9rem;
+                color: var(--text-secondary);
+                flex: 1;
+            }
+
+            .legend-value {
+                font-size: 0.95rem;
+                font-weight: 700;
+                color: var(--text-primary);
+            }
+
+            .legend-value small {
+                font-weight: 500;
+                color: var(--text-secondary);
+                font-size: 0.8rem;
+            }
+
+            /* Quick Cards */
+            .statistik-quick-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.5rem;
+            }
+
+            .quick-card {
+                background: var(--bg-white);
+                border-radius: 16px;
+                padding: 1.5rem;
+                border: 1px solid var(--border-color);
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                position: relative;
+                overflow: hidden;
+                transition: all 0.3s ease;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            }
+
+            .quick-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+            }
+
+            .quick-card-icon {
+                width: 48px;
+                height: 48px;
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-size: 1.2rem;
+                flex-shrink: 0;
+            }
+
+            .quick-card-info {
+                display: flex;
+                flex-direction: column;
+                z-index: 1;
+            }
+
+            .quick-card-number {
+                font-size: 1.5rem;
+                font-weight: 800;
+                color: var(--text-primary);
+                line-height: 1.2;
+            }
+
+            .quick-card-label {
+                font-size: 0.82rem;
+                color: var(--text-secondary);
+                font-weight: 500;
+            }
+
+            .quick-card-accent {
+                position: absolute;
+                top: -30px;
+                right: -30px;
+                width: 90px;
+                height: 90px;
+                border-radius: 50%;
+                opacity: 0.08;
+            }
+
             /* Features Grid */
             .features-section {
                 background: var(--bg-light);
@@ -751,6 +1027,23 @@
                 .features-grid {
                     grid-template-columns: repeat(2, 1fr);
                 }
+
+                .statistik-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .donut-wrapper {
+                    flex-direction: column;
+                    align-items: center;
+                    text-align: center;
+                }
+
+                .donut-legend {
+                    flex-direction: row;
+                    flex-wrap: wrap;
+                    justify-content: center;
+                    gap: 1rem 2rem;
+                }
             }
 
             @media (max-width: 768px) {
@@ -777,9 +1070,27 @@
                 .cta-content h2 {
                     font-size: 2rem;
                 }
-                
+
                 .lightbox-content {
                     width: 95%;
+                }
+
+                .statistik-quick-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .donut-chart {
+                    width: 150px;
+                    height: 150px;
+                }
+
+                .donut-center {
+                    width: 100px;
+                    height: 100px;
+                }
+
+                .donut-total {
+                    font-size: 1.5rem;
                 }
             }
 
