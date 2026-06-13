@@ -19,31 +19,31 @@
 
     <style>
         :root {
-            --primary-color: #C75B3F;
-            --primary-dark: #A8472E;
-            --primary-light: #E07A5F;
-            --secondary-color: #6B8E5A;
-            --success-color: #5BA87C;
-            --warning-color: #D4943A;
-            --danger-color: #D94F4F;
-            --text-primary: #3D2C1E;
-            --text-secondary: #7A6B5D;
-            --text-muted: #A89F93;
-            --border-color: #E8DFD3;
-            --bg-light: #F5F0E8;
+            --primary-color: #d8502eff;
+            --primary-dark: #c94a2aff;
+            --primary-light: #ea6e4eff;
+            --secondary-color: #FFB74D;
+            --success-color: #2E7D32;
+            --warning-color: #F9A825;
+            --danger-color: #C62828;
+            --text-primary: #3E2723;
+            --text-secondary: #5D4037;
+            --text-muted: #8D6E63;
+            --border-color: #F5E6DA;
+            --bg-light: #FAF5F0;
             --bg-white: #ffffff;
         }
 
         [data-theme="dark"] {
-            --primary-color: #E07A5F;
-            --primary-dark: #C75B3F;
-            --primary-light: #F2A694;
-            --text-primary: #F5F0E8;
-            --text-secondary: #D3C4B3;
-            --text-muted: #A89F93;
-            --border-color: #5C4B3D;
-            --bg-light: #2C1E16;
-            --bg-white: #3D2C1E;
+            --primary-color: #FFAB91;
+            --primary-dark: #FF7043;
+            --primary-light: #FFCCBC;
+            --text-primary: #FFF8E1;
+            --text-secondary: #FFE0B2;
+            --text-muted: #BCAAA4;
+            --border-color: #5D4037;
+            --bg-light: #2D1A12;
+            --bg-white: #3E2723;
         }
 
         * {
@@ -156,12 +156,12 @@
         .btn-primary {
             background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
             color: white;
-            box-shadow: 0 4px 15px rgba(199, 91, 63, 0.3);
+            box-shadow: 0 4px 15px rgba(216, 80, 46, 0.3);
         }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(199, 91, 63, 0.4);
+            box-shadow: 0 6px 20px rgba(216, 80, 46, 0.4);
         }
 
         .btn-lg {
@@ -205,6 +205,22 @@
         @media (max-width: 768px) {
             .navbar-nav {
                 display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--bg-white);
+                padding: 1.5rem 2rem;
+                border-bottom: 1px solid var(--border-color);
+                box-shadow: 0 10px 15px rgba(0,0,0,0.08);
+                gap: 1.25rem;
+                align-items: flex-start;
+                z-index: 999;
+            }
+
+            .navbar.mobile-menu-active .navbar-nav {
+                display: flex;
             }
 
             .mobile-menu-btn {
@@ -354,6 +370,7 @@
                 <li><a href="#galeri" class="nav-link">Galeri</a></li>
                 <li><a href="#statistik" class="nav-link">Statistik</a></li>
                 <li><a href="#layanan" class="nav-link">Layanan</a></li>
+                <li><a href="#denah" class="nav-link">Denah Rumah</a></li>
             </ul>
 
 @endif
@@ -395,6 +412,7 @@
                             <li><a href="#beranda">Beranda</a></li>
                             <li><a href="#statistik">Statistik</a></li>
                             <li><a href="#layanan">Layanan</a></li>
+                            <li><a href="#denah">Denah Rumah</a></li>
                             <li><a href="{{ route('login') }}">Masuk</a></li>
                         </ul>
                     </div>
@@ -454,16 +472,48 @@
           // Smooth scroll
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') {
+                    return; // Do nothing for empty hash links
+                }
                 e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
+                const target = document.querySelector(href);
                 if (target) {
                     target.scrollIntoView({
                         behavior: 'smooth',
                         block: 'start'
                     });
                 }
+
+                // Close mobile menu on link click
+                const navbar = document.querySelector('.navbar');
+                const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+                if (navbar && navbar.classList.contains('mobile-menu-active')) {
+                    navbar.classList.remove('mobile-menu-active');
+                    const icon = mobileMenuBtn ? mobileMenuBtn.querySelector('i') : null;
+                    if (icon) {
+                        icon.className = 'fas fa-bars';
+                    }
+                }
             });
         });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navbar = document.querySelector('.navbar');
+        if (mobileMenuBtn && navbar) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navbar.classList.toggle('mobile-menu-active');
+                const icon = mobileMenuBtn.querySelector('i');
+                if (icon) {
+                    if (navbar.classList.contains('mobile-menu-active')) {
+                        icon.className = 'fas fa-times';
+                    } else {
+                        icon.className = 'fas fa-bars';
+                    }
+                }
+            });
+        }
     </script>
     {{ $scripts ?? '' }}
 </body>

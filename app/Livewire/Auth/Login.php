@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
+use App\Helpers\FeatureRouteHelper;
 
 #[Layout('layouts.guest')]
 #[Title('Login - SIRUKUN')]
@@ -53,6 +54,11 @@ class Login extends Component
             if (Auth::guard('admin')->attempt($credentials, $this->remember)) {
                 session()->regenerate();
 
+                if (session()->has('redirect_feature')) {
+                    $feature = session()->pull('redirect_feature');
+                    return redirect()->to(FeatureRouteHelper::getRoute('admin', $feature));
+                }
+
                 return redirect()->route('dashboard');
             }
 
@@ -71,6 +77,11 @@ class Login extends Component
             if (Auth::guard('warga')->attempt($credentials, $this->remember)) {
                 session()->regenerate();
 
+                if (session()->has('redirect_feature')) {
+                    $feature = session()->pull('redirect_feature');
+                    return redirect()->to(FeatureRouteHelper::getRoute('warga', $feature));
+                }
+
                 return redirect()->route('warga.dashboard');
             }
 
@@ -88,6 +99,11 @@ class Login extends Component
 
             if (Auth::guard('kepala_dinas')->attempt($credentials, $this->remember)) {
                 session()->regenerate();
+
+                if (session()->has('redirect_feature')) {
+                    $feature = session()->pull('redirect_feature');
+                    return redirect()->to(FeatureRouteHelper::getRoute('pimpinan', $feature));
+                }
 
                 return redirect()->route('pimpinan.dashboard');
             }

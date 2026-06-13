@@ -1,0 +1,181 @@
+<div>
+    {{-- Page Header --}}
+    <x-page-header title="Profile Pimpinan" subtitle="Kelola informasi akun Anda">
+        <x-slot:actions>
+            <x-badge variant="primary" icon="fas fa-user-tie">Kepala Dinas</x-badge>
+        </x-slot:actions>
+    </x-page-header>
+
+    {{-- Flash Messages --}}
+    @if (session('success'))
+        <x-alert variant="success" title="Berhasil!" class="mb-4">
+            {{ session('success') }}
+        </x-alert>
+    @endif
+
+    @if (session('error'))
+        <x-alert variant="danger" title="Error!" class="mb-4">
+            {{ session('error') }}
+        </x-alert>
+    @endif
+
+    <div class="row g-4">
+        {{-- Profile Info Card --}}
+        <div class="col-lg-4">
+            <div class="modern-card text-center">
+                <div class="position-relative d-inline-block mb-3">
+                    @if($new_foto_profil)
+                        <img src="{{ $new_foto_profil->temporaryUrl() }}" class="rounded-circle mx-auto border" style="width: 120px; height: 120px; object-fit: cover; display: block;">
+                    @elseif(Auth::guard('kepala_dinas')->user()->foto_profil)
+                        <img src="{{ asset('storage/' . Auth::guard('kepala_dinas')->user()->foto_profil) }}" class="rounded-circle mx-auto border" style="width: 120px; height: 120px; object-fit: cover; display: block;">
+                    @else
+                        <div class="user-avatar mx-auto"
+                            style="width: 120px; height: 120px; font-size: 3rem; background-color: var(--primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                            {{ Auth::guard('kepala_dinas')->user()->initials() }}
+                        </div>
+                    @endif
+                    
+                    {{-- Camera Edit Button --}}
+                    <label for="foto_profil_input" class="position-absolute bottom-0 end-0 rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width: 34px; height: 34px; border: 2px solid var(--bg-secondary); background: var(--primary-color); color: white; cursor: pointer; transition: background 0.2s;">
+                        <i class="fas fa-camera" style="font-size: 0.85rem;"></i>
+                    </label>
+                    <input type="file" id="foto_profil_input" class="d-none" wire:model.live="new_foto_profil" accept="image/*">
+                </div>
+                @error('new_foto_profil')
+                    <div class="text-danger small mt-1 mb-2">{{ $message }}</div>
+                @enderror
+                @if($new_foto_profil)
+                    <div class="mb-3 d-flex justify-content-center gap-2">
+                        <button type="button" class="btn btn-sm btn-success py-1 px-3 rounded-pill" wire:click="saveFotoProfil" wire:loading.attr="disabled">
+                            <span wire:loading.remove><i class="fas fa-check me-1"></i>Simpan</span>
+                            <span wire:loading><i class="fas fa-spinner fa-spin"></i></span>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-danger py-1 px-3 rounded-pill" wire:click="cancelFotoProfil" wire:loading.attr="disabled">Batal</button>
+                    </div>
+                @endif
+
+                <h4 style="color: var(--text-primary); font-weight: 600;">{{ Auth::guard('kepala_dinas')->user()->nama }}</h4>
+                <x-badge variant="primary" icon="fas fa-user-tie">Kepala Dinas</x-badge>
+
+                <hr style="border-color: var(--border-color); margin: 1.5rem 0;">
+
+                <div class="text-start">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Bergabung</span>
+                        <span
+                            style="color: var(--text-primary);">{{ Auth::guard('kepala_dinas')->user()->created_at->format('d M Y') }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">Terakhir diperbarui</span>
+                        <span
+                            style="color: var(--text-primary);">{{ Auth::guard('kepala_dinas')->user()->updated_at->diffForHumans() }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- Edit Profile Card --}}
+        <div class="col-lg-8">
+            {{-- Profile Information --}}
+            <div class="modern-card mb-4">
+                <div class="preview-title d-flex align-items-center gap-2">
+                    <i class="fas fa-user-edit" style="color: var(--primary-color);"></i>
+                    Informasi Profile
+                </div>
+
+                <form wire:submit="updateProfile">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="nama" class="form-label">Nama Lengkap <span
+                                    style="color: var(--danger-color);">*</span></label>
+                            <input type="text" class="form-control @error('nama') is-invalid @enderror" id="nama"
+                                wire:model="nama" placeholder="Masukkan nama lengkap">
+                            @error('nama')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">Email <span
+                                    style="color: var(--danger-color);">*</span></label>
+                            <input type="email" class="form-control @error('email') is-invalid @enderror" id="email"
+                                wire:model="email" placeholder="Masukkan email">
+                            @error('email')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-4">
+                        <x-button type="submit" variant="primary" icon="fas fa-save">
+                            Simpan Perubahan
+                        </x-button>
+                    </div>
+                </form>
+            </div>
+
+            {{-- Change Password --}}
+            <div class="modern-card">
+                <div class="preview-title d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="fas fa-lock" style="color: var(--warning-color);"></i>
+                        Ubah Password
+                    </div>
+                    <x-button type="button" variant="{{ $showPasswordSection ? 'danger' : 'outline' }}" size="sm"
+                        wire:click="togglePasswordSection">
+                        {{ $showPasswordSection ? 'Batal' : 'Ubah Password' }}
+                    </x-button>
+                </div>
+
+                @if($showPasswordSection)
+                    <form wire:submit="updatePassword" class="mt-3">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label for="current_password" class="form-label">Password Saat Ini <span
+                                        style="color: var(--danger-color);">*</span></label>
+                                <input type="password" class="form-control @error('current_password') is-invalid @enderror"
+                                    id="current_password" wire:model="current_password"
+                                    placeholder="Masukkan password saat ini">
+                                @error('current_password')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="password" class="form-label">Password Baru <span
+                                        style="color: var(--danger-color);">*</span></label>
+                                <input type="password" class="form-control @error('password') is-invalid @enderror"
+                                    id="password" wire:model="password" placeholder="Masukkan password baru">
+                                @error('password')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="password_confirmation" class="form-label">Konfirmasi Password <span
+                                        style="color: var(--danger-color);">*</span></label>
+                                <input type="password" class="form-control" id="password_confirmation"
+                                    wire:model="password_confirmation" placeholder="Konfirmasi password baru">
+                            </div>
+                        </div>
+
+                        <x-alert variant="info" class="mt-3">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Password harus minimal 8 karakter dan mengandung huruf dan angka.
+                        </x-alert>
+
+                        <div class="d-flex justify-content-end mt-4">
+                            <x-button type="submit" variant="warning" icon="fas fa-key">
+                                Perbarui Password
+                            </x-button>
+                        </div>
+                    </form>
+                @else
+                    <p class="text-muted mb-0">
+                        <i class="fas fa-shield-alt me-2"></i>
+                        Klik tombol "Ubah Password" untuk memperbarui password Anda.
+                    </p>
+                @endif
+            </div>
+        </div>
+    </div>
+</div>

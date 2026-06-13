@@ -155,6 +155,17 @@
                         @enderror
                     </div>
 
+                    <div class="mb-4 border-top pt-3">
+                        <label class="form-label fw-semibold" style="color: var(--text-primary);">Foto Sebelum Renovasi / Kerusakan (Opsional)</label>
+                        <input type="file"
+                            class="form-control @error('foto_sebelum_renovasi') is-invalid @enderror"
+                            wire:model="foto_sebelum_renovasi">
+                        <small class="text-muted">Format: JPG, PNG. Maksimal 2MB.</small>
+                        @error('foto_sebelum_renovasi')
+                            <div class="invalid-feedback d-block">{{ $message }}</div>
+                        @enderror
+                    </div>
+
                     <div class="d-flex justify-content-end gap-2">
                         <x-button type="button" variant="outline" wire:click="closeFormModal">Batal</x-button>
                         <x-button type="submit" variant="primary" icon="fas fa-paper-plane" wire:loading.attr="disabled">
@@ -196,7 +207,56 @@
 
                 <div class="p-3 rounded-3 mb-4" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
                     <p class="mb-0" style="color: var(--text-primary); line-height: 1.7; white-space: pre-line;">{{ $viewingKeluhan->isi }}</p>
-                </div>
+                </div>                {{-- Detail Foto Dokumentasi Renovasi --}}
+                @if ($viewingKeluhan->foto_sebelum_renovasi || $viewingKeluhan->foto_sesudah_renovasi || ($viewingKeluhan->status === \App\Enums\StatusKeluhan::SELESAI || $viewingKeluhan->status === \App\Enums\StatusKeluhan::DIPROSES))
+                    <div class="mb-4 border-top pt-3">
+                        <h6 class="fw-bold mb-3" style="color: var(--text-primary);"><i class="fas fa-camera me-2 text-primary"></i>Foto Dokumentasi</h6>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label small text-muted">Foto Sebelum Renovasi / Kerusakan</label>
+                                @if ($viewingKeluhan->foto_sebelum_renovasi)
+                                    <div class="position-relative" style="height: 150px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color);">
+                                        <img src="{{ asset('storage/' . $viewingKeluhan->foto_sebelum_renovasi) }}" style="width: 100%; height: 100%; object-fit: cover; cursor: pointer;" onclick="window.open('{{ asset('storage/' . $viewingKeluhan->foto_sebelum_renovasi) }}', '_blank')">
+                                    </div>
+                                @else
+                                    <div class="d-flex align-items-center justify-content-center text-muted border border-dashed rounded" style="height: 150px; font-size: 0.85rem; background: var(--bg-tertiary);">
+                                        Tidak ada foto sebelum
+                                    </div>
+                                @endif
+                            </div>
+ 
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label small text-muted">Foto Sesudah Renovasi</label>
+                                @if ($viewingKeluhan->foto_sesudah_renovasi)
+                                    <div class="position-relative" style="height: 150px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color);">
+                                        <img src="{{ asset('storage/' . $viewingKeluhan->foto_sesudah_renovasi) }}" style="width: 100%; height: 100%; object-fit: cover; cursor: pointer;" onclick="window.open('{{ asset('storage/' . $viewingKeluhan->foto_sesudah_renovasi) }}', '_blank')">
+                                    </div>
+                                @else
+                                    {{-- Form Upload Foto Sesudah jika belum ada --}}
+                                    <div class="p-3 border border-dashed rounded d-flex flex-column align-items-center justify-content-center" style="height: 150px; background: rgba(91, 168, 124, 0.04); border-color: var(--success-color);">
+                                        @if (session('success_upload'))
+                                            <div class="text-success small mb-2"><i class="fas fa-check-circle me-1"></i>{{ session('success_upload') }}</div>
+                                        @else
+                                            <span class="text-muted small text-center mb-2" style="font-size: 0.75rem;">Kirim foto sesudah renovasi jika renovasi selesai.</span>
+                                            
+                                            <form wire:submit.prevent="unggahFotoSesudah" class="w-100 d-flex flex-column gap-2">
+                                                <input type="file" class="form-control form-control-sm @error('foto_sesudah_renovasi') is-invalid @enderror" wire:model="foto_sesudah_renovasi">
+                                                @error('foto_sesudah_renovasi')
+                                                    <div class="invalid-feedback d-block" style="font-size: 0.7rem;">{{ $message }}</div>
+                                                @enderror
+                                                <button type="submit" class="btn btn-sm btn-primary py-1 w-100" style="background: var(--success-color); border-color: var(--success-color);" wire:loading.attr="disabled">
+                                                    <span wire:loading.remove><i class="fas fa-upload me-1"></i>Unggah Foto</span>
+                                                    <span wire:loading><i class="fas fa-spinner fa-spin"></i></span>
+                                                </button>
+                                            </form>
+                                        @endif
+                                    </div>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+                @endif
 
                 @if ($viewingKeluhan->balasan)
                     <div class="p-3 rounded-3" style="background: rgba(91, 168, 124, 0.08); border: 1px solid rgba(91, 168, 124, 0.2);">
@@ -221,4 +281,9 @@
         </div>
     @endif
     @endif
+    <script>
+        window.addEventListener('open-whatsapp', event => {
+            window.open(event.detail.url, '_blank');
+        });
+    </script>
 </div>

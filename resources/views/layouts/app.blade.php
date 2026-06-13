@@ -18,28 +18,28 @@
         :root {
             --sidebar-width: 260px;
             --topbar-height: 70px;
-            --primary-color: #C75B3F;
-            --primary-dark: #A8472E;
-            --primary-light: #E07A5F;
-            --secondary-color: #6B8E5A;
-            --success-color: #5BA87C;
-            --warning-color: #D4943A;
-            --danger-color: #D94F4F;
-            --card-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            --primary-color: #d8502eff;
+            --primary-dark: #c94a2aff;
+            --primary-light: #ea6e4eff;
+            --secondary-color: #FFB74D;
+            --success-color: #2E7D32;
+            --warning-color: #F9A825;
+            --danger-color: #C62828;
+            --card-shadow: 0 4px 20px rgba(216, 80, 46, 0.05), 0 2px 8px rgba(0,0,0,0.04);
 
-            --bg-primary: #F5F0E8;
+            --bg-primary: #FAF5F0;
             --bg-secondary: #ffffff;
-            --bg-tertiary: #FDF8F3;
-            --text-primary: #3D2C1E;
-            --text-secondary: #7A6B5D;
-            --text-muted: #A89F93;
-            --border-color: #E8DFD3;
-            --border-light: #F0EAE0;
-            --input-bg: #FBF7F2;
-            --hover-bg: #FAF5EE;
-            --sidebar-bg: #FDF5ED;
-            --sidebar-active-bg: #C75B3F;
-            --sidebar-hover-bg: rgba(199, 91, 63, 0.08);
+            --bg-tertiary: #FDF9F5;
+            --text-primary: #3E2723;
+            --text-secondary: #5D4037;
+            --text-muted: #8D6E63;
+            --border-color: #F5E6DA;
+            --border-light: #FAF2EB;
+            --input-bg: #FCF8F5;
+            --hover-bg: #FDF7F2;
+            --sidebar-bg: #FDF5EE;
+            --sidebar-active-bg: var(--primary-color);
+            --sidebar-hover-bg: rgba(216, 80, 46, 0.08);
         }
 
         * {
@@ -99,7 +99,7 @@
 
         .sidebar-brand i {
             font-size: 1.5rem;
-            color: var(--secondary-color);
+            color: var(--success-color);
         }
 
         .sidebar-menu {
@@ -137,7 +137,7 @@
         .sidebar-menu a.active {
             background: var(--sidebar-active-bg);
             color: white;
-            box-shadow: 0 4px 12px rgba(199, 91, 63, 0.3);
+            box-shadow: 0 4px 12px rgba(216, 80, 46, 0.3);
         }
 
         .sidebar-menu a i {
@@ -196,7 +196,7 @@
 
         .topbar .search-wrapper input:focus {
             border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(199, 91, 63, 0.08);
+            box-shadow: 0 0 0 3px rgba(216, 80, 46, 0.08);
             outline: none;
         }
 
@@ -335,7 +335,7 @@
         .btn-primary-modern:hover {
             background: var(--primary-dark);
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(199, 91, 63, 0.3);
+            box-shadow: 0 4px 12px rgba(216, 80, 46, 0.3);
         }
 
         /* ==================== ALERTS ==================== */
@@ -548,7 +548,7 @@
             background: var(--input-bg);
             border-color: var(--primary-color);
             color: var(--text-primary);
-            box-shadow: 0 0 0 3px rgba(199, 91, 63, 0.1);
+            box-shadow: 0 0 0 3px rgba(216, 80, 46, 0.1);
         }
 
         .form-control::placeholder {
@@ -640,6 +640,60 @@
         .page-link {
             border-radius: 8px !important;
         }
+
+        /* ==================== RESPONSIVE LAYOUT ==================== */
+        .mobile-toggle {
+            display: none;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 998;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .sidebar-overlay.show {
+            display: block;
+            opacity: 1;
+        }
+
+        @media (max-width: 991.98px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            .sidebar {
+                left: calc(-1 * var(--sidebar-width));
+            }
+
+            .sidebar.show {
+                left: 0;
+                box-shadow: 0 0 20px rgba(0,0,0,0.15);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .topbar {
+                padding: 0 1.25rem;
+            }
+
+            .topbar .search-wrapper {
+                display: none;
+            }
+
+            .content-area {
+                padding: 1.25rem 1rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -675,6 +729,7 @@
             <x-sidebar-section title="Menu Utama">
                 <x-sidebar-link href="{{ route('warga.dashboard') }}" icon="fas fa-th-large" :active="request()->routeIs('warga.dashboard')">Dashboard</x-sidebar-link>
                 <x-sidebar-link href="{{ route('warga.unit') }}" icon="fas fa-home" :active="request()->routeIs('warga.unit')">Informasi Unit</x-sidebar-link>
+                <x-sidebar-link href="{{ route('warga.keluarga') }}" icon="fas fa-users" :active="request()->routeIs('warga.keluarga')">Kelola Keluarga</x-sidebar-link>
             </x-sidebar-section>
 
             <x-sidebar-section title="Aktivitas">
@@ -692,8 +747,15 @@
             <x-sidebar-section title="Menu Pimpinan">
                 <x-sidebar-link href="{{ route('pimpinan.dashboard') }}" icon="fas fa-th-large" :active="request()->routeIs('pimpinan.dashboard')">Dashboard</x-sidebar-link>
                 <x-sidebar-link href="{{ route('pimpinan.laporan') }}" icon="fas fa-file-alt" :active="request()->routeIs('pimpinan.laporan')">Laporan Rumah</x-sidebar-link>
+                <x-sidebar-link href="{{ route('pimpinan.laporan.pendaftar') }}" icon="fas fa-user-plus" :active="request()->routeIs('pimpinan.laporan.pendaftar')">Laporan Pendaftar</x-sidebar-link>
+                <x-sidebar-link href="{{ route('pimpinan.laporan.penghuni') }}" icon="fas fa-users" :active="request()->routeIs('pimpinan.laporan.penghuni')">Laporan Penghuni</x-sidebar-link>
+                <x-sidebar-link href="{{ route('pimpinan.laporan.pengganti') }}" icon="fas fa-exchange-alt" :active="request()->routeIs('pimpinan.laporan.pengganti')">Laporan Pengganti Hunian</x-sidebar-link>
                 <x-sidebar-link href="{{ route('pimpinan.laporan.keluhan') }}" icon="fas fa-file-lines" :active="request()->routeIs('pimpinan.laporan.keluhan')">Laporan Keluhan</x-sidebar-link>
                 <x-sidebar-link href="{{ route('pimpinan.arsip') }}" icon="fas fa-archive" :active="request()->routeIs('pimpinan.arsip')">Arsip Penghuni</x-sidebar-link>
+            </x-sidebar-section>
+
+            <x-sidebar-section title="Account">
+                <x-sidebar-link href="{{ route('pimpinan.profile') }}" icon="fas fa-user-circle" :active="request()->routeIs('pimpinan.profile')">Profile</x-sidebar-link>
             </x-sidebar-section>
     @endauth
     </x-sidebar>
@@ -740,10 +802,18 @@
         </div>
     </div>
 
+    <!-- Sidebar Backdrop for Mobile -->
+    <div class="sidebar-overlay d-lg-none" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
     <script>
         function toggleSidebar() {
-            document.getElementById('sidebar').classList.toggle('show');
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            if (sidebar && overlay) {
+                sidebar.classList.toggle('show');
+                overlay.classList.toggle('show');
+            }
         }
     </script>
     @livewireScripts

@@ -18,6 +18,7 @@ class KepalaDinas extends Authenticatable
     protected $fillable = [
         'nama',
         'email',
+        'foto_profil',
         'password',
         'remember_token',
     ];

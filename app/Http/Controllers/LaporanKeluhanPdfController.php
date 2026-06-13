@@ -61,7 +61,7 @@ class LaporanKeluhanPdfController extends Controller
             'diproses'      => $diproses,
             'selesai'       => $selesai,
             'namaPencetak'  => $nama,
-            'tanggalCetak'  => now()->format('d F Y, H:i') . ' WIB',
+            'tanggalCetak'  => now()->timezone('Asia/Makassar')->locale('id')->translatedFormat('d F Y, H:i') . ' WITA',
             'filterInfo'    => $filterInfo,
         ]);
 

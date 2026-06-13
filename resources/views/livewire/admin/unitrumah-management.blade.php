@@ -60,9 +60,9 @@
                             </td>
                             <td class="text-end">
                                 <div class="d-flex gap-1 justify-content-end">
-
+ 
                                     <x-action-btn-edit wire:click="openEditModal({{ $unit->id_unit }})" />
-
+ 
                                     <x-action-btn-delete wire:click="confirmDelete({{ $unit->id_unit }})" />
                                 </div>
                             </td>

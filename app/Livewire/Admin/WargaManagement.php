@@ -21,6 +21,10 @@ class WargaManagement extends Component
 
     public $editingWargaId = null;
 
+    public $showDetailModal = false;
+
+    public $viewingWarga = null;
+
     // Form fields
     public $nik;
 
@@ -152,6 +156,18 @@ class WargaManagement extends Component
             $this->showDeleteModal = false;
             $this->editingWargaId = null;
         }
+    }
+
+    public function showDetail($id)
+    {
+        $this->viewingWarga = Warga::with('anggotaKeluarga')->findOrFail($id);
+        $this->showDetailModal = true;
+    }
+
+    public function closeDetailModal()
+    {
+        $this->showDetailModal = false;
+        $this->viewingWarga = null;
     }
 
     public function render()

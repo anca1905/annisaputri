@@ -10,7 +10,7 @@
 
 @php
     $colors = [
-        'primary' => ['var(--primary-color)', 'rgba(199, 91, 63, 0.1)'],
+        'primary' => ['var(--primary-color)', 'rgba(216, 80, 46, 0.1)'],
         'secondary' => ['var(--secondary-color)', 'rgba(107, 142, 90, 0.1)'],
         'success' => ['var(--success-color)', 'rgba(91, 168, 124, 0.1)'],
         'warning' => ['var(--warning-color)', 'rgba(212, 148, 58, 0.1)'],

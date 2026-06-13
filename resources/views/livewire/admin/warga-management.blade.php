@@ -60,6 +60,8 @@
                             </td>
                             <td class="text-end">
                                 <div class="d-flex gap-1 justify-content-end">
+                                    <x-action-btn-view wire:click="showDetail({{ $warga->id_warga }})" />
+
                                     <x-action-btn-edit wire:click="openEditModal({{ $warga->id_warga }})" />
 
                                     <x-action-btn-delete wire:click="confirmDelete({{ $warga->id_warga }})" />
@@ -196,4 +198,98 @@
             <i class="fas fa-trash-alt me-2"></i>Hapus Warga
         </x-slot:confirmButton>
     </x-confirm-modal>
+
+    {{-- Detail Warga & Anggota Keluarga Modal --}}
+    @if ($showDetailModal && $viewingWarga)
+        <div class="modal-backdrop-custom" wire:click.self="closeDetailModal">
+            <div class="modal-content-custom" wire:click.stop style="max-width: 850px;">
+                <div class="modal-header-custom">
+                    <h5 class="modal-title-custom">
+                        <i class="fas fa-user-tag me-2 text-primary"></i>
+                        Detail Warga & Anggota Keluarga
+                    </h5>
+                    <button type="button" class="modal-close-btn" wire:click="closeDetailModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="row g-4 mb-4">
+                    {{-- Profil Warga --}}
+                    <div class="col-md-5 border-end">
+                        <h6 class="fw-bold mb-3 text-primary"><i class="fas fa-id-card me-2"></i>Profil Kepala Keluarga</h6>
+                        <table class="table table-sm table-borderless">
+                            <tr>
+                                <td class="text-muted py-1" style="width: 35%">Nama</td>
+                                <td class="fw-semibold py-1 text-dark-secondary">: {{ $viewingWarga->nama }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted py-1">NIK</td>
+                                <td class="fw-semibold py-1 text-dark-secondary">: {{ $viewingWarga->nik }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted py-1">NKK</td>
+                                <td class="fw-semibold py-1 text-dark-secondary">: {{ $viewingWarga->nkk }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted py-1">TTL</td>
+                                <td class="fw-semibold py-1 text-dark-secondary">: {{ $viewingWarga->tempat_lahir }}, {{ $viewingWarga->tanggal_lahir?->format('d M Y') }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted py-1">Agama</td>
+                                <td class="fw-semibold py-1 text-dark-secondary">: {{ $viewingWarga->agama }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted py-1">Telepon</td>
+                                <td class="fw-semibold py-1 text-dark-secondary">: {{ $viewingWarga->telepon }}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted py-1">Alamat</td>
+                                <td class="fw-semibold py-1 text-dark-secondary">: {{ $viewingWarga->alamat }}</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    {{-- Anggota Keluarga --}}
+                    <div class="col-md-7">
+                        <h6 class="fw-bold mb-3 text-primary"><i class="fas fa-users me-2"></i>Anggota Keluarga yang Tinggal</h6>
+                        <div class="table-responsive" style="max-height: 250px; overflow-y: auto;">
+                            <table class="table table-sm table-modern align-middle" style="font-size: 0.85rem;">
+                                <thead class="sticky-top bg-light">
+                                    <tr>
+                                        <th>Nama</th>
+                                        <th>NIK</th>
+                                        <th>Hubungan</th>
+                                        <th>TTL</th>
+                                        <th>Agama</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @forelse($viewingWarga->anggotaKeluarga as $anggota)
+                                        <tr>
+                                            <td class="fw-semibold text-dark-secondary">{{ $anggota->nama }}</td>
+                                            <td>{{ $anggota->nik }}</td>
+                                            <td><span class="badge-modern bg-light text-dark border">{{ $anggota->hubungan }}</span></td>
+                                            <td>{{ $anggota->tempat_lahir }}, {{ $anggota->tanggal_lahir?->format('d/m/Y') }}</td>
+                                            <td>{{ $anggota->agama }}</td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="5" class="text-center text-muted py-4">
+                                                <i class="fas fa-users-slash d-block mb-2 text-muted" style="font-size: 1.5rem;"></i>
+                                                Belum ada anggota keluarga terdaftar.
+                                            </td>
+                                        </tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end pt-3 border-top">
+                    <x-button type="button" variant="outline" wire:click="closeDetailModal">Tutup</x-button>
+                </div>
+            </div>
+        </div>
+    @endif
 </div>

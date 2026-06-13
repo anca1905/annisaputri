@@ -22,6 +22,8 @@ class Keluhan extends Model
         'status',
         'balasan',
         'dibalas_pada',
+        'foto_sebelum_renovasi',
+        'foto_sesudah_renovasi',
     ];
 
     protected $casts = [

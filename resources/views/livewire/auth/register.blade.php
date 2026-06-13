@@ -324,7 +324,7 @@
             .ap1 {
                 width: 280px;
                 height: 280px;
-                background: radial-gradient(circle, rgba(199, 91, 63, 0.1), transparent 70%);
+                background: radial-gradient(circle, rgba(216, 80, 46, 0.1), transparent 70%);
                 top: -60px;
                 right: 5%;
             }
@@ -372,7 +372,7 @@
             }
 
             .auth-brand-panel {
-                background: linear-gradient(160deg, #C75B3F 0%, #A8472E 60%, #8B3A24 100%);
+                background: linear-gradient(160deg, var(--primary-light) 0%, var(--primary-color) 60%, var(--primary-dark) 100%);
                 padding: 2.5rem;
                 display: flex;
                 align-items: center;
@@ -529,7 +529,7 @@
 
             .auth-input-wrap:focus-within {
                 border-color: var(--primary-color);
-                box-shadow: 0 0 0 3px rgba(199, 91, 63, 0.08);
+                box-shadow: 0 0 0 3px rgba(216, 80, 46, 0.08);
             }
 
             .auth-input-wrap i {
@@ -593,7 +593,7 @@
 
             .auth-file-wrap:hover {
                 border-color: var(--primary-color);
-                background: rgba(199, 91, 63, 0.04);
+                background: rgba(216, 80, 46, 0.04);
             }
 
             .auth-file-wrap.is-invalid-file {
@@ -635,7 +635,7 @@
                 padding: 0.8rem;
                 border: none;
                 border-radius: 12px;
-                background: linear-gradient(135deg, #C75B3F, #A8472E);
+                background: linear-gradient(135deg, var(--primary-light), var(--primary-color));
                 color: white;
                 font-size: 0.95rem;
                 font-weight: 600;
@@ -645,14 +645,14 @@
                 justify-content: center;
                 gap: 8px;
                 transition: all 0.3s;
-                box-shadow: 0 4px 15px rgba(199, 91, 63, 0.25);
+                box-shadow: 0 4px 15px rgba(216, 80, 46, 0.25);
                 font-family: inherit;
                 margin-top: 1.25rem;
             }
 
             .auth-submit:hover {
                 transform: translateY(-2px);
-                box-shadow: 0 8px 25px rgba(199, 91, 63, 0.35);
+                box-shadow: 0 8px 25px rgba(216, 80, 46, 0.35);
             }
 
             .auth-submit:disabled {

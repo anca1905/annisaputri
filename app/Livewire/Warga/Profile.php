@@ -5,12 +5,17 @@ namespace App\Livewire\Warga;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
+use Livewire\WithFileUploads;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
 #[Title('Profile Saya - SIRUKUN')]
 class Profile extends Component
 {
+    use WithFileUploads;
+
+    public $new_foto_profil;
+
     public string $nama = '';
 
     public string $telepon = '';
@@ -101,6 +106,40 @@ class Profile extends Component
         $this->showPasswordSection = false;
 
         session()->flash('success', 'Password berhasil diperbarui.');
+    }
+
+    public function saveFotoProfil(): void
+    {
+        $this->validate([
+            'new_foto_profil' => 'required|image|max:2048',
+        ], [
+            'new_foto_profil.required' => 'File gambar profil harus dipilih.',
+            'new_foto_profil.image' => 'File harus berupa gambar.',
+            'new_foto_profil.max' => 'Ukuran gambar maksimal 2MB.',
+        ]);
+
+        $warga = Auth::guard('warga')->user();
+
+        // Delete old photo if exists
+        if ($warga->foto_profil) {
+            \Illuminate\Support\Facades\Storage::disk('public')->delete($warga->foto_profil);
+        }
+
+        $path = $this->new_foto_profil->store('profile-photos', 'public');
+        
+        // Use database update to ensure it saves correctly
+        \App\Models\Warga::where('id_warga', $warga->id_warga)->update([
+            'foto_profil' => $path
+        ]);
+
+        $this->new_foto_profil = null;
+        session()->flash('success', 'Foto profil berhasil diperbarui.');
+    }
+
+    public function cancelFotoProfil(): void
+    {
+        $this->new_foto_profil = null;
+        $this->resetValidation('new_foto_profil');
     }
 
     public function render()

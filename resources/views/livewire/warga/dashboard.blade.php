@@ -122,7 +122,7 @@
                                 style="border: 1px solid var(--border-color); border-radius: 12px; transition: all 0.2s;">
                                 <div class="d-flex align-items-center gap-3">
                                     <div class="icon-wrap"
-                                        style="width: 42px; height: 42px; border-radius: 10px; background: rgba(199, 91, 63, 0.1); color: var(--primary-color); display: flex; align-items: center; justify-content: center; font-size: 1.1rem;">
+                                        style="width: 42px; height: 42px; border-radius: 10px; background: rgba(216, 80, 46, 0.1); color: var(--primary-color); display: flex; align-items: center; justify-content: center; font-size: 1.1rem;">
                                         @if($pengajuan->jenis_pengajuan === App\Enums\JenisPengajuan::KELUAR)
                                             <i class="fas fa-sign-out-alt"></i>
                                         @else

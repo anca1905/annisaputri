@@ -4,7 +4,7 @@
 ])
 @php
     $variants = [
-        'primary' => ['rgba(199, 91, 63, 0.1)', 'var(--primary-color)'],
+        'primary' => ['rgba(216, 80, 46, 0.1)', 'var(--primary-color)'],
         'secondary' => ['rgba(107, 142, 90, 0.1)', 'var(--secondary-color)'],
         'success' => ['rgba(91, 168, 124, 0.1)', 'var(--success-color)'],
         'warning' => ['rgba(212, 148, 58, 0.1)', 'var(--warning-color)'],

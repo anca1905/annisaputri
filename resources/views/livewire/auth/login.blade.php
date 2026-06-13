@@ -34,6 +34,14 @@
 
         <!-- Right Panel - Form -->
         <div class="auth-form-panel">
+            <!-- Glassmorphic Loading Overlay when submitting -->
+            <div class="auth-loading-overlay" wire:loading wire:target="submit">
+                <div class="auth-loading-content">
+                    <div class="auth-loading-spinner"></div>
+                    <h3>Menghubungkan...</h3>
+                    <p>Mohon tunggu sebentar, sistem sedang memverifikasi kredensial Anda.</p>
+                </div>
+            </div>
             <div class="auth-form-inner">
                 <div class="auth-form-header">
                     <h1>Masuk</h1>
@@ -188,7 +196,7 @@
             .ap1 {
                 width: 280px;
                 height: 280px;
-                background: radial-gradient(circle, rgba(199, 91, 63, 0.1), transparent 70%);
+                background: radial-gradient(circle, rgba(216, 80, 46, 0.1), transparent 70%);
                 top: -60px;
                 right: 5%;
             }
@@ -233,11 +241,22 @@
                 overflow: hidden;
                 position: relative;
                 z-index: 1;
+                animation: authCardEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
             }
 
-            /* Brand Panel */
+            @keyframes authCardEntrance {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px) scale(0.96);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0) scale(1);
+                }
+            }
+
             .auth-brand-panel {
-                background: linear-gradient(160deg, #C75B3F 0%, #A8472E 60%, #8B3A24 100%);
+                background: linear-gradient(160deg, var(--primary-light) 0%, var(--primary-color) 60%, var(--primary-dark) 100%);
                 padding: 3rem;
                 display: flex;
                 align-items: center;
@@ -331,6 +350,7 @@
                 display: flex;
                 align-items: center;
                 justify-content: center;
+                position: relative;
             }
 
             .auth-form-inner {
@@ -390,7 +410,7 @@
 
             .auth-role-tab.active {
                 background: white;
-                color: var(--primary-color, #C75B3F);
+                color: var(--primary-color, #FF7043);
                 box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
             }
 
@@ -400,6 +420,18 @@
 
             .auth-field {
                 margin-bottom: 1.25rem;
+                animation: fieldFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+            }
+
+            @keyframes fieldFadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(8px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
             }
 
             .auth-field label {
@@ -423,7 +455,7 @@
 
             .auth-input-wrap:focus-within {
                 border-color: var(--primary-color);
-                box-shadow: 0 0 0 3px rgba(199, 91, 63, 0.08);
+                box-shadow: 0 0 0 3px rgba(216, 80, 46, 0.08);
             }
 
             .auth-input-wrap i {
@@ -533,7 +565,7 @@
                 padding: 0.85rem;
                 border: none;
                 border-radius: 12px;
-                background: linear-gradient(135deg, #C75B3F, #A8472E);
+                background: linear-gradient(135deg, var(--primary-light), var(--primary-color));
                 color: white;
                 font-size: 1rem;
                 font-weight: 600;
@@ -543,13 +575,13 @@
                 justify-content: center;
                 gap: 8px;
                 transition: all 0.3s;
-                box-shadow: 0 4px 15px rgba(199, 91, 63, 0.25);
+                box-shadow: 0 4px 15px rgba(216, 80, 46, 0.25);
                 font-family: inherit;
             }
 
             .auth-submit:hover {
                 transform: translateY(-2px);
-                box-shadow: 0 8px 25px rgba(199, 91, 63, 0.35);
+                box-shadow: 0 8px 25px rgba(216, 80, 46, 0.35);
             }
 
             .auth-submit:disabled {
@@ -582,6 +614,56 @@
 
             .auth-footer a:hover {
                 opacity: 0.8;
+            }
+
+            /* Frosted glass loader overlay */
+            .auth-loading-overlay {
+                position: absolute;
+                inset: 0;
+                background: rgba(255, 255, 255, 0.85);
+                backdrop-filter: blur(8px);
+                z-index: 100;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                animation: fadeIn 0.3s ease;
+            }
+
+            [data-theme="dark"] .auth-loading-overlay {
+                background: rgba(61, 44, 30, 0.85);
+            }
+
+            .auth-loading-content {
+                text-align: center;
+                padding: 2rem;
+            }
+
+            .auth-loading-spinner {
+                width: 60px;
+                height: 60px;
+                border: 3px solid rgba(216, 80, 46, 0.1);
+                border-top-color: var(--primary-color);
+                border-radius: 50%;
+                margin: 0 auto 1.5rem;
+                animation: spin 0.8s cubic-bezier(0.5, 0.1, 0.4, 0.9) infinite;
+            }
+
+            .auth-loading-content h3 {
+                font-size: 1.25rem;
+                font-weight: 700;
+                color: var(--text-primary);
+                margin-bottom: 0.5rem;
+                animation: pulse 1.5s infinite;
+            }
+
+            .auth-loading-content p {
+                font-size: 0.85rem;
+                color: var(--text-secondary);
+                margin: 0;
+            }
+
+            @keyframes spin {
+                to { transform: rotate(360deg); }
             }
 
             /* Responsive */

@@ -132,7 +132,11 @@
                 <div class="p-3 rounded-3 mb-4"
                     style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
                     <div class="d-flex align-items-center gap-3">
-                        <div class="user-avatar">{{ $selectedKeluhan->warga->initials() }}</div>
+                        @if($selectedKeluhan->warga->foto_profil)
+                            <img src="{{ asset('storage/' . $selectedKeluhan->warga->foto_profil) }}" class="rounded-circle" style="width: 40px; height: 40px; object-fit: cover;">
+                        @else
+                            <div class="user-avatar">{{ $selectedKeluhan->warga->initials() }}</div>
+                        @endif
                         <div>
                             <div class="fw-bold" style="color: var(--text-primary);">{{ $selectedKeluhan->warga->nama }}</div>
                             <small class="text-muted">NIK: {{ $selectedKeluhan->warga->nik }} &bull;
@@ -149,8 +153,40 @@
                 {{-- Judul + Isi keluhan --}}
                 <h6 class="fw-bold mb-2" style="color: var(--text-primary);">{{ $selectedKeluhan->judul }}</h6>
                 <div class="p-3 rounded-3 mb-4"
-                    style="background: rgba(199, 91, 63, 0.04); border: 1px solid rgba(199, 91, 63, 0.15);">
+                    style="background: rgba(216, 80, 46, 0.04); border: 1px solid rgba(216, 80, 46, 0.15);">
                     <p class="mb-0" style="color: var(--text-secondary); line-height: 1.7; white-space: pre-line;">{{ $selectedKeluhan->isi }}</p>
+                </div>
+
+                {{-- Foto Dokumentasi untuk Admin --}}
+                <div class="mb-4 border-top pt-3">
+                    <h6 class="fw-bold mb-3" style="color: var(--text-primary);"><i class="fas fa-camera me-2 text-primary"></i>Foto Dokumentasi</h6>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label small text-muted">Foto Sebelum Renovasi / Kerusakan</label>
+                            @if ($selectedKeluhan->foto_sebelum_renovasi)
+                                <div class="position-relative" style="height: 150px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color);">
+                                    <img src="{{ asset('storage/' . $selectedKeluhan->foto_sebelum_renovasi) }}" style="width: 100%; height: 100%; object-fit: cover; cursor: pointer;" onclick="window.open('{{ asset('storage/' . $selectedKeluhan->foto_sebelum_renovasi) }}', '_blank')">
+                                </div>
+                            @else
+                                <div class="d-flex align-items-center justify-content-center text-muted border border-dashed rounded" style="height: 150px; font-size: 0.85rem; background: var(--bg-tertiary);">
+                                    Tidak ada foto sebelum
+                                </div>
+                            @endif
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label small text-muted">Foto Sesudah Renovasi</label>
+                            @if ($selectedKeluhan->foto_sesudah_renovasi)
+                                <div class="position-relative" style="height: 150px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color);">
+                                    <img src="{{ asset('storage/' . $selectedKeluhan->foto_sesudah_renovasi) }}" style="width: 100%; height: 100%; object-fit: cover; cursor: pointer;" onclick="window.open('{{ asset('storage/' . $selectedKeluhan->foto_sesudah_renovasi) }}', '_blank')">
+                                </div>
+                            @else
+                                <div class="d-flex align-items-center justify-content-center text-muted border border-dashed rounded" style="height: 150px; font-size: 0.85rem; background: var(--bg-tertiary);">
+                                    Belum diunggah oleh warga
+                                </div>
+                            @endif
+                        </div>
+                    </div>
                 </div>
 
                 {{-- Form Balasan --}}

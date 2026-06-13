@@ -48,6 +48,7 @@ Route::prefix('warga')->middleware('auth:warga')->group(function () {
     Route::get('/unit', WargaInformasiUnit::class)->name('warga.unit');
     Route::get('/pengajuan', WargaRiwayatPengajuan::class)->name('warga.pengajuan');
     Route::get('/keluhan', WargaKeluhanSaya::class)->name('warga.keluhan');
+    Route::get('/keluarga', App\Livewire\Warga\KeluargaManagement::class)->name('warga.keluarga');
     Route::get('/profile', WargaProfile::class)->name('warga.profile');
     Route::post('/logout', [LogoutController::class, '__invoke'])->name('warga.logout');
 });
@@ -57,8 +58,18 @@ Route::prefix('pimpinan')->middleware('auth:kepala_dinas')->group(function () {
     Route::get('/dashboard', PimpinanDashboard::class)->name('pimpinan.dashboard');
     Route::get('/laporan-rumah', PimpinanLaporanRumah::class)->name('pimpinan.laporan');
     Route::get('/laporan-rumah/pdf', [LaporanPdfController::class, 'downloadLaporanRumah'])->name('pimpinan.laporan.pdf');
+
+    Route::get('/laporan-pendaftar', App\Livewire\Pimpinan\LaporanPendaftar::class)->name('pimpinan.laporan.pendaftar');
+    Route::get('/laporan-pendaftar/pdf', [LaporanPdfController::class, 'downloadLaporanPendaftar'])->name('pimpinan.laporan.pendaftar.pdf');
+
+    Route::get('/laporan-penghuni', App\Livewire\Pimpinan\LaporanPenghuni::class)->name('pimpinan.laporan.penghuni');
+    Route::get('/laporan-penghuni/pdf', [LaporanPdfController::class, 'downloadLaporanPenghuni'])->name('pimpinan.laporan.penghuni.pdf');
+
+    Route::get('/laporan-pengganti', App\Livewire\Pimpinan\LaporanPengganti::class)->name('pimpinan.laporan.pengganti');
+    Route::get('/laporan-pengganti/pdf', [LaporanPdfController::class, 'downloadLaporanPengganti'])->name('pimpinan.laporan.pengganti.pdf');
     Route::get('/arsip-penghuni', PimpinanArsipPenghuni::class)->name('pimpinan.arsip');
     Route::get('/laporan-keluhan', App\Livewire\Pimpinan\LaporanKeluhan::class)->name('pimpinan.laporan.keluhan');
     Route::get('/laporan-keluhan/pdf', [LaporanKeluhanPdfController::class, 'download'])->name('pimpinan.keluhan.pdf');
+    Route::get('/profile', App\Livewire\Pimpinan\Profile::class)->name('pimpinan.profile');
     Route::post('/logout', [LogoutController::class, '__invoke'])->name('pimpinan.logout');
 });

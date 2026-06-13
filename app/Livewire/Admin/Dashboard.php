@@ -25,6 +25,7 @@ class Dashboard extends Component
 
         $pengajuanMenunggu = Pengajuan::where('status_pengajuan', StatusPengajuan::MENUNGGU)->count();
         $pengajuanDisetujui = Pengajuan::where('status_pengajuan', StatusPengajuan::DISETUJUI)->count();
+        $pengajuanDitolak = Pengajuan::where('status_pengajuan', StatusPengajuan::DITOLAK)->count();
 
         $penempatanAktif = Penempatan::whereNull('tanggal_keluar')->count();
 
@@ -41,6 +42,7 @@ class Dashboard extends Component
             'unitRumahRenovasi',
             'pengajuanMenunggu',
             'pengajuanDisetujui',
+            'pengajuanDitolak',
             'penempatanAktif',
             'recentPengajuan'
         ));

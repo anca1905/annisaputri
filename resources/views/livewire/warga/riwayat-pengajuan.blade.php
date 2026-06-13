@@ -28,7 +28,7 @@
                                 @if($pengajuan->jenis_pengajuan === App\Enums\JenisPengajuan::KELUAR)
                                     <div class="d-flex align-items-center gap-2">
                                         <div class="icon-wrap"
-                                            style="width: 32px; height: 32px; border-radius: 8px; background: rgba(199, 91, 63, 0.1); color: var(--primary-color); display: flex; align-items: center; justify-content: center; font-size: 0.9rem;">
+                                            style="width: 32px; height: 32px; border-radius: 8px; background: rgba(216, 80, 46, 0.1); color: var(--primary-color); display: flex; align-items: center; justify-content: center; font-size: 0.9rem;">
                                             <i class="fas fa-sign-out-alt"></i>
                                         </div>
                                         <span class="fw-medium">Keluar</span>

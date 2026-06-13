@@ -112,7 +112,7 @@ class UnitRumahManagement extends Component
             UnitRumah::create($validatedData);
         }
 
-        session()->flash('success', 'Unit rumah berhasil ditambahkan.');
+        session()->flash('success', $this->editingUnitId ? 'Unit rumah berhasil diperbarui.' : 'Unit rumah berhasil ditambahkan.');
         $this->closeModal();
     }
 

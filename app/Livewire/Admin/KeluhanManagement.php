@@ -7,6 +7,7 @@ use App\Models\Keluhan;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 use Livewire\WithPagination;
+use App\Services\WhatsAppService;
 
 #[Title('Manajemen Keluhan - SIRUKUN')]
 class KeluhanManagement extends Component
@@ -49,8 +50,16 @@ class KeluhanManagement extends Component
 
     public function updateStatus(int $id, string $status): void
     {
-        $keluhan = Keluhan::findOrFail($id);
+        $keluhan = Keluhan::with('warga')->findOrFail($id);
         $keluhan->update(['status' => $status]);
+
+        // Send status update notification to Warga
+        $warga = $keluhan->warga;
+        if ($warga && !empty($warga->telepon)) {
+            $wargaMessage = "Halo {$warga->nama},\n\nStatus keluhan Anda dengan judul '{$keluhan->judul}' telah diperbarui menjadi: *{$status}*.\n\nTerima kasih.";
+            WhatsAppService::send($warga->telepon, $wargaMessage);
+        }
+
         session()->flash('success', 'Status keluhan berhasil diperbarui.');
     }
 
@@ -63,12 +72,23 @@ class KeluhanManagement extends Component
             'balasan.min'      => 'Balasan minimal 5 karakter.',
         ]);
 
-        $keluhan = Keluhan::findOrFail($this->selectedId);
+        $keluhan = Keluhan::with('warga')->findOrFail($this->selectedId);
         $keluhan->update([
             'balasan'      => $this->balasan,
             'dibalas_pada' => now(),
             'status'       => StatusKeluhan::SELESAI,
         ]);
+
+        // Send WhatsApp reply notification to Warga
+        $warga = $keluhan->warga;
+        if ($warga && !empty($warga->telepon)) {
+            $wargaMessage = "Halo {$warga->nama},\n\nKeluhan Anda dengan judul '{$keluhan->judul}' telah dijawab oleh Admin.\n\n" .
+                "*Balasan Admin*:\n" .
+                "{$this->balasan}\n\n" .
+                "Status Keluhan: *Selesai*.\n\n" .
+                "Terima kasih atas laporan Anda.";
+            WhatsAppService::send($warga->telepon, $wargaMessage);
+        }
 
         $this->closeDetail();
         session()->flash('success', 'Balasan berhasil dikirim dan keluhan ditandai Selesai.');

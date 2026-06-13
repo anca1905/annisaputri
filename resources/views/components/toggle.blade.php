@@ -93,7 +93,7 @@
     }
 
     .toggle-switch input:focus + .toggle-slider {
-        box-shadow: 0 0 0 3px rgba(199, 91, 63, 0.1);
+        box-shadow: 0 0 0 3px rgba(216, 80, 46, 0.1);
     }
 
     .toggle-switch input:disabled + .toggle-slider {

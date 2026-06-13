@@ -31,16 +31,125 @@
         </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    {{-- Charts Section --}}
+    <div class="row g-4 mb-4">
+        {{-- Chart 1: Distribusi Unit Rumah --}}
+        <div class="col-md-6">
+            <div class="modern-card border-0 shadow-sm rounded-4 h-100" style="background: var(--bg-secondary);">
+                <h5 class="card-title fw-bold mb-4" style="color: var(--text-primary);">
+                    <i class="fas fa-chart-pie me-2 text-primary"></i>Distribusi Unit Rumah
+                </h5>
+                <div style="height: 250px;" x-data="{
+                    init() {
+                        let ctx = document.getElementById('adminUnitChart').getContext('2d');
+                        new Chart(ctx, {
+                            type: 'doughnut',
+                            data: {
+                                labels: ['Dihuni', 'Tersedia', 'Renovasi'],
+                                datasets: [{
+                                    data: [{{ $unitRumahDihuni }}, {{ $unitRumahTersedia }}, {{ $unitRumahRenovasi }}],
+                                    backgroundColor: ['#ef4444', '#10b981', '#f59e0b'],
+                                    borderWidth: 0
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: {
+                                        position: 'bottom',
+                                        labels: {
+                                            color: '#3D2C1E',
+                                            font: {
+                                                family: 'Poppins',
+                                                weight: '500'
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        });
+                    }
+                }" wire:ignore>
+                    <canvas id="adminUnitChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        {{-- Chart 2: Status Pengajuan Warga --}}
+        <div class="col-md-6">
+            <div class="modern-card border-0 shadow-sm rounded-4 h-100" style="background: var(--bg-secondary);">
+                <h5 class="card-title fw-bold mb-4" style="color: var(--text-primary);">
+                    <i class="fas fa-chart-bar me-2 text-primary"></i>Status Pengajuan Warga
+                </h5>
+                <div style="height: 250px;" x-data="{
+                    init() {
+                        let ctx = document.getElementById('adminPengajuanChart').getContext('2d');
+                        new Chart(ctx, {
+                            type: 'bar',
+                            data: {
+                                labels: ['Menunggu', 'Disetujui', 'Ditolak'],
+                                datasets: [{
+                                    label: 'Jumlah Pengajuan',
+                                    data: [{{ $pengajuanMenunggu }}, {{ $pengajuanDisetujui }}, {{ $pengajuanDitolak }}],
+                                    backgroundColor: ['#f59e0b', '#10b981', '#ef4444'],
+                                    borderRadius: 6
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: {
+                                        display: false
+                                    }
+                                },
+                                scales: {
+                                    y: {
+                                        beginAtZero: true,
+                                        ticks: {
+                                            stepSize: 1,
+                                            color: '#7A6B5D'
+                                        },
+                                        grid: {
+                                            color: '#E8DFD3'
+                                        }
+                                    },
+                                    x: {
+                                        ticks: {
+                                            color: '#7A6B5D'
+                                        },
+                                        grid: {
+                                            display: false
+                                        }
+                                    }
+                                }
+                            }
+                        });
+                    }
+                }" wire:ignore>
+                    <canvas id="adminPengajuanChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
     {{-- Recent Pengajuan Table --}}
     <x-table-card title="Pengajuan Terbaru" view-all-href="{{ route('admin.pengajuan') }}" :headers="['Warga', 'Jenis Pengajuan', 'Status', 'Tanggal']">
         @forelse($recentPengajuan as $pengajuan)
             <tr>
                 <td>
                     <div class="d-flex align-items-center">
-                        <div class="avatar avatar-sm me-3"
-                            style="background: rgba(199, 91, 63, 0.1); color: var(--primary-color); display: flex; align-items: center; justify-content: center; border-radius: 8px; width: 36px; height: 36px; font-weight: bold;">
-                            {{ $pengajuan->warga->initials() }}
-                        </div>
+                        @if($pengajuan->warga->foto_profil)
+                            <img src="{{ asset('storage/' . $pengajuan->warga->foto_profil) }}" class="rounded-3 me-3" style="width: 36px; height: 36px; object-fit: cover;">
+                        @else
+                            <div class="avatar avatar-sm me-3"
+                                style="background: rgba(216, 80, 46, 0.1); color: var(--primary-color); display: flex; align-items: center; justify-content: center; border-radius: 8px; width: 36px; height: 36px; font-weight: bold;">
+                                {{ $pengajuan->warga->initials() }}
+                            </div>
+                        @endif
                         <div>
                             <strong style="color: var(--text-primary);">{{ $pengajuan->warga->nama }}</strong>
                             <div class="text-muted small" style="font-size: 0.8rem;">NIK: {{ $pengajuan->warga->nik }}</div>

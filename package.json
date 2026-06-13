@@ -4,7 +4,8 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "dev": "concurrently \"vite\" \"npm --prefix whatsapp-server start\"",
+        "whatsapp": "npm --prefix whatsapp-server start"
     },
     "dependencies": {
         "@tailwindcss/vite": "^4.1.11",

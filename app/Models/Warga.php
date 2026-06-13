@@ -29,6 +29,7 @@ class Warga extends Authenticatable
         'foto_ktp',
         'foto_kk',
         'foto_kusuka',
+        'foto_profil',
         'remember_token',
     ];
 
@@ -62,5 +63,10 @@ class Warga extends Authenticatable
     public function keluhan(): HasMany
     {
         return $this->hasMany(\App\Models\Keluhan::class, 'id_warga', 'id_warga');
+    }
+
+    public function anggotaKeluarga(): HasMany
+    {
+        return $this->hasMany(AnggotaKeluarga::class, 'id_warga', 'id_warga');
     }
 }

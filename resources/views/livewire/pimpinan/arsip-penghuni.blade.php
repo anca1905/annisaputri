@@ -25,7 +25,7 @@
         <div class="modern-card mb-4">
             <div class="d-flex align-items-center gap-3 mb-3">
                 <div class="icon-wrap"
-                    style="width: 50px; height: 50px; border-radius: 14px; background: rgba(199, 91, 63, 0.1); color: var(--primary-color); display: flex; align-items: center; justify-content: center; font-size: 1.3rem;">
+                    style="width: 50px; height: 50px; border-radius: 14px; background: rgba(216, 80, 46, 0.1); color: var(--primary-color); display: flex; align-items: center; justify-content: center; font-size: 1.3rem;">
                     <i class="fas fa-home"></i>
                 </div>
                 <div>

@@ -12,7 +12,7 @@
                 <h5 class="mb-0" style="color: var(--text-primary, #3D2C1E); font-weight: 600;">{{ $title }}</h5>
             @endif
             @if($viewAllHref)
-                <a href="{{ $viewAllHref }}" class="btn btn-sm" style="color: var(--primary-color, #C75B3F); background: rgba(199, 91, 63, 0.1); border: none; border-radius: 8px; padding: 0.5rem 1rem; font-weight: 500;">
+                <a href="{{ $viewAllHref }}" class="btn btn-sm" style="color: var(--primary-color, #FF7043); background: rgba(255, 112, 67, 0.1); border: none; border-radius: 8px; padding: 0.5rem 1rem; font-weight: 500;">
                     {{ $viewAllText }}
                 </a>
             @elseif(isset($actions))

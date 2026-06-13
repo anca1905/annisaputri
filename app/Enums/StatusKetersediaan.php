@@ -21,7 +21,7 @@ enum StatusKetersediaan: string
     {
         return match ($this) {
             self::TERSEDIA => 'success',
-            self::DIHUNI => 'primary',
+            self::DIHUNI => 'danger',
             self::RENOVASI => 'warning',
         };
     }

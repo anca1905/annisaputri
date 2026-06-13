@@ -12,6 +12,20 @@ class UnitRumahSeeder extends Seeder
      */
     public function run(): void
     {
-        UnitRumah::factory(20)->create();
+        // Seed Blok A (1-50)
+        for ($i = 1; $i <= 50; $i++) {
+            UnitRumah::firstOrCreate(
+                ['blok' => 'A', 'nomor' => (string)$i],
+                ['status_ketersediaan' => \App\Enums\StatusKetersediaan::TERSEDIA]
+            );
+        }
+
+        // Seed Blok B (1-50)
+        for ($i = 1; $i <= 50; $i++) {
+            UnitRumah::firstOrCreate(
+                ['blok' => 'B', 'nomor' => (string)$i],
+                ['status_ketersediaan' => \App\Enums\StatusKetersediaan::TERSEDIA]
+            );
+        }
     }
 }

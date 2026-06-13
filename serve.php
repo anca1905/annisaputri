@@ -3,22 +3,6 @@
 
 require __DIR__.'/helpers.php';
 
-/**
- * Script Laravel Development Server
- * Otomatis membuka browser ke http://localhost:8000
- *
- * @author    Akmal
- *
- * @instagram @lukheeman
- *
- * @phone     082250223147
- *
- * @portfolio https://lukheman.github.io/portfolio/
- */
-
-// ============================================================
-//  MAIN
-// ============================================================
 
 chdir(__DIR__);
 $url = 'http://localhost:8000';

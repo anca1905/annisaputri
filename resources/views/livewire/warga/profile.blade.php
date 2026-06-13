@@ -24,11 +24,35 @@
         <div class="col-lg-4">
             <div class="modern-card text-center">
                 <div class="position-relative d-inline-block mb-3">
-                    <div class="user-avatar mx-auto"
-                        style="width: 120px; height: 120px; font-size: 3rem; background-color: var(--secondary-color);">
-                        {{ substr(Auth::guard('warga')->user()->nama, 0, 1) }}
-                    </div>
+                    @if($new_foto_profil)
+                        <img src="{{ $new_foto_profil->temporaryUrl() }}" class="rounded-circle mx-auto border" style="width: 120px; height: 120px; object-fit: cover; display: block;">
+                    @elseif(Auth::guard('warga')->user()->foto_profil)
+                        <img src="{{ asset('storage/' . Auth::guard('warga')->user()->foto_profil) }}" class="rounded-circle mx-auto border" style="width: 120px; height: 120px; object-fit: cover; display: block;">
+                    @else
+                        <div class="user-avatar mx-auto"
+                            style="width: 120px; height: 120px; font-size: 3rem; background-color: var(--secondary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                            {{ substr(Auth::guard('warga')->user()->nama, 0, 1) }}
+                        </div>
+                    @endif
+                    
+                    {{-- Camera Edit Button --}}
+                    <label for="foto_profil_input" class="position-absolute bottom-0 end-0 rounded-circle d-flex align-items-center justify-content-center shadow-sm" style="width: 34px; height: 34px; border: 2px solid var(--bg-secondary); background: var(--primary-color); color: white; cursor: pointer; transition: background 0.2s;">
+                        <i class="fas fa-camera" style="font-size: 0.85rem;"></i>
+                    </label>
+                    <input type="file" id="foto_profil_input" class="d-none" wire:model.live="new_foto_profil" accept="image/*">
                 </div>
+                @error('new_foto_profil')
+                    <div class="text-danger small mt-1 mb-2">{{ $message }}</div>
+                @enderror
+                @if($new_foto_profil)
+                    <div class="mb-3 d-flex justify-content-center gap-2">
+                        <button type="button" class="btn btn-sm btn-success py-1 px-3 rounded-pill" wire:click="saveFotoProfil" wire:loading.attr="disabled">
+                            <span wire:loading.remove><i class="fas fa-check me-1"></i>Simpan</span>
+                            <span wire:loading><i class="fas fa-spinner fa-spin"></i></span>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-danger py-1 px-3 rounded-pill" wire:click="cancelFotoProfil" wire:loading.attr="disabled">Batal</button>
+                    </div>
+                @endif
 
                 <h4 style="color: var(--text-primary); font-weight: 600;">{{ Auth::guard('warga')->user()->nama }}</h4>
                 <div class="text-muted small mb-2">NIK: {{ Auth::guard('warga')->user()->nik }}</div>

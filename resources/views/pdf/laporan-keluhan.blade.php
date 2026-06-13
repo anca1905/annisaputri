@@ -18,30 +18,90 @@
             line-height: 1.4;
         }
 
-        .header {
+        .kop-surat {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 2px;
+        }
+        
+        .kop-surat, .kop-surat tr, .kop-surat td {
+            border: none !important;
+            padding: 0 !important;
+        }
+
+        .kop-logo {
+            width: 20%;
+            text-align: right;
+            padding-right: 20px !important;
+            vertical-align: middle;
+        }
+
+        .kop-logo img {
+            width: 60px;
+            height: auto;
+        }
+
+        .kop-text {
+            width: 60%;
             text-align: center;
-            border-bottom: 3px solid #333;
-            padding-bottom: 12px;
-            margin-bottom: 15px;
+            vertical-align: middle;
         }
 
-        .header h1 {
-            font-size: 18px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            margin-bottom: 3px;
+        .kop-pemda {
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+            color: #000;
         }
 
-        .header h2 {
-            font-size: 14px;
-            font-weight: 600;
+        .kop-dinas {
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            line-height: 1.2;
+            color: #000;
+        }
+
+        .kop-alamat {
+            font-size: 9px;
+            font-style: italic;
+            margin-top: 4px;
+            color: #333;
+        }
+
+        .kop-line {
+            border-bottom: 3px solid #000;
+            margin-top: 5px;
+            margin-bottom: 8px;
+        }
+
+        .laporan-title-container {
+            text-align: center;
+            margin-top: 10px;
+            margin-bottom: 12px;
+        }
+
+        .laporan-title {
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+            letter-spacing: 0.5px;
+        }
+
+        .laporan-subtitle {
+            font-size: 9px;
             color: #555;
-            margin-bottom: 3px;
         }
 
-        .header p {
-            font-size: 10px;
-            color: #888;
+        .tanggal-cetak-container {
+            text-align: right;
+            font-size: 9px;
+            margin-bottom: 10px;
+            font-style: italic;
         }
 
         .summary {
@@ -164,16 +224,35 @@
 </head>
 
 <body>
-    {{-- Header --}}
-    <div class="header">
-        <h1>LAPORAN KELUHAN WARGA</h1>
-        <h2>Sistem Informasi Rukun Warga & Perumahan (SIRUKUN)</h2>
-        <p>Dicetak pada: {{ $tanggalCetak }} — Oleh: {{ $namaPencetak }}</p>
-        @if(!empty($filterInfo))
-            <p style="margin-top: 5px; color: #C75B3F; font-weight: bold; font-size: 10px;">
-                Filter Aktif: {{ implode(', ', $filterInfo) }}
-            </p>
-        @endif
+    {{-- Kop Surat --}}
+    <table class="kop-surat">
+        <tr>
+            <td class="kop-logo">
+                <img src="{{ public_path('images/logo-kolaka-utara.png') }}">
+            </td>
+            <td class="kop-text">
+                <div class="kop-pemda">PEMERINTAH KABUPATEN KOLAKA UTARA</div>
+                <div class="kop-dinas">DINAS PERUMAHAN, KAWASAN PERMUKIMAN</div>
+                <div class="kop-dinas">DAN PERTANAHAN</div>
+                <div class="kop-alamat">Jl. Kompleks Perkantoran Pemkab Kab. Kolaka Utara</div>
+            </td>
+            <td style="width: 20%;"></td>
+        </tr>
+    </table>
+    <div class="kop-line"></div>
+
+    <div class="tanggal-cetak-container">
+        Lasusua, {{ $tanggalCetak }}
+    </div>
+
+    <div class="laporan-title-container">
+        <div class="laporan-title">LAPORAN KELUHAN WARGA</div>
+        <div class="laporan-subtitle">
+            Dicetak oleh: {{ $namaPencetak }}
+            @if(!empty($filterInfo))
+                | Filter Aktif: {{ implode(', ', $filterInfo) }}
+            @endif
+        </div>
     </div>
 
     {{-- Summary --}}
